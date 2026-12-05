@@ -1,3 +1,4 @@
+#include <android/log.h>
 #include "internal.h"
 #include <stdlib.h>
 #include <string.h>
@@ -290,6 +291,7 @@ static void processZomdroidEvent(ZomdroidEvent* event) {
         }
         case SCROLL: {
             ScrollEvent* e = &event->scroll;
+            __android_log_print(ANDROID_LOG_INFO, "ZomScroll", "y=%f cb=%d", e->y, _glfw.zomdroid.window->callbacks.scroll != NULL);
             _glfwInputScroll(_glfw.zomdroid.window, e->x, e->y);
             break;
         }
