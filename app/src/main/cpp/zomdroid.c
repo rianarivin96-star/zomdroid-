@@ -514,3 +514,10 @@ void zomdroid_event_joystick_button(int button, bool is_pressed) {
         e->joystickButton.is_pressed = is_pressed;
     });
 }
+void zomdroid_event_scroll(double x, double y) {
+    ENQUEUE_EVENT({
+        e->type = SCROLL;
+        e->scroll.x = x;
+        e->scroll.y = y;
+    });
+}

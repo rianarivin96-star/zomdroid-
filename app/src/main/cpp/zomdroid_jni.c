@@ -130,3 +130,7 @@ JNIEXPORT void JNICALL
 Java_com_zomdroid_input_InputNativeInterface_sendJoystickConnected(JNIEnv *env, jclass clazz) {
     zomdroid_event_joystick_connected();
 }
+JNIEXPORT void JNICALL
+Java_com_zomdroid_input_InputNativeInterface_sendMouseScroll(JNIEnv *env, jclass clazz, jdouble x, jdouble y) {
+    zomdroid_event_scroll(x, y);
+}

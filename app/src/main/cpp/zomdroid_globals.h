@@ -11,6 +11,7 @@ typedef enum {
     CHAR,
     CURSOR_POS,
     MOUSE_BUTTON,
+    SCROLL,
     JOYSTICK_CONNECTED,
     JOYSTICK_DISCONNECTED,
     JOYSTICK_AXIS,
@@ -46,6 +47,10 @@ typedef struct {
     int button;
     bool is_pressed;
 } MouseButtonEvent;
+typedef struct {
+    double x;
+    double y;
+} ScrollEvent;
 
 typedef struct {
     EventType type;
@@ -84,6 +89,7 @@ typedef union {
     CharEvent charEvent;
     CursorPosEvent cursorPos;
     MouseButtonEvent mouseButton;
+    ScrollEvent scroll;
     JoystickConnectedEvent joystickConnected;
     JoystickDisconnectedEvent joystickDisconnected;
     JoystickAxisEvent joystickAxis;
