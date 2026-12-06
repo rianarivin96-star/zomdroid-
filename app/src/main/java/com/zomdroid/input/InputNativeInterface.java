@@ -2,6 +2,7 @@ package com.zomdroid.input;
 
 public class InputNativeInterface {
     public static native void sendKeyboard(int key, boolean isPressed);
+    public static native String scrollStats();
 
     public static native void sendChar(int codepoint);
 

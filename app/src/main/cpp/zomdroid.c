@@ -521,3 +521,5 @@ void zomdroid_event_scroll(double x, double y) {
         e->scroll.y = y;
     });
 }
+
+int g_zs_jni = 0, g_zs_proc = 0, g_zs_cb = -1;

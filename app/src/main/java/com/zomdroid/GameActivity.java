@@ -535,7 +535,7 @@ public class GameActivity extends AppCompatActivity
         if (a == MotionEvent.ACTION_SCROLL && event.isFromSource(InputDevice.SOURCE_MOUSE)) {
             float v = event.getAxisValue(MotionEvent.AXIS_VSCROLL);
             if (v != 0) {
-                android.widget.Toast.makeText(this, "SCROLL v=" + v, android.widget.Toast.LENGTH_SHORT).show();
+                android.widget.Toast.makeText(this, "SCROLL v=" + v + " " + InputNativeInterface.scrollStats(), android.widget.Toast.LENGTH_SHORT).show();
                 InputNativeInterface.sendMouseScroll(0.0, v > 0 ? 1.0 : -1.0);
                 return true;
             }
