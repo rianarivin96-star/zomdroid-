@@ -344,6 +344,7 @@ public class GameActivity extends AppCompatActivity
 
         int action = event.getActionMasked();
         int btn = event.getActionButton();
+        if (action != MotionEvent.ACTION_HOVER_MOVE) android.util.Log.i("ZomScroll", "ev a=" + action + " v=" + event.getAxisValue(MotionEvent.AXIS_VSCROLL) + " w=" + event.getAxisValue(MotionEvent.AXIS_WHEEL));
 
         if (action == MotionEvent.ACTION_HOVER_MOVE) {
             float x = event.getX();
