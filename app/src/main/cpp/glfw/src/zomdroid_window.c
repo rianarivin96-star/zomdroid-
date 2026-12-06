@@ -1,4 +1,3 @@
-extern int g_zs_jni, g_zs_proc, g_zs_cb;
 #include <stdio.h>
 #include <android/log.h>
 #include "internal.h"
@@ -293,7 +292,6 @@ static void processZomdroidEvent(ZomdroidEvent* event) {
         }
         case SCROLL: {
             ScrollEvent* e = &event->scroll;
-            g_zs_proc++; g_zs_cb = (_glfw.zomdroid.window->callbacks.scroll != NULL);
             _glfwInputScroll(_glfw.zomdroid.window, e->x, e->y);
             break;
         }
