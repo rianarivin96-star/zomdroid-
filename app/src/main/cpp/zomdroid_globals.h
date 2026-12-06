@@ -48,6 +48,7 @@ typedef struct {
     bool is_pressed;
 } MouseButtonEvent;
 typedef struct {
+    EventType type;
     double x;
     double y;
 } ScrollEvent;
