@@ -357,6 +357,7 @@ public class GameActivity extends AppCompatActivity
             float v = event.getAxisValue(MotionEvent.AXIS_VSCROLL);
             if (v == 0) v = event.getAxisValue(MotionEvent.AXIS_WHEEL);
             if (v != 0) {
+                android.util.Log.i("ZomScroll", "java v=" + v);
                 InputNativeInterface.sendMouseScroll(0.0, v > 0 ? 1.0 : -1.0);
             }
             return true;

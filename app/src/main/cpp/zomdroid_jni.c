@@ -1,3 +1,4 @@
+#include <android/log.h>
 #include <jni.h>
 #include "zomdroid.h"
 #include <stdlib.h>
@@ -132,5 +133,6 @@ Java_com_zomdroid_input_InputNativeInterface_sendJoystickConnected(JNIEnv *env, 
 }
 JNIEXPORT void JNICALL
 Java_com_zomdroid_input_InputNativeInterface_sendMouseScroll(JNIEnv *env, jclass clazz, jdouble x, jdouble y) {
+    __android_log_print(ANDROID_LOG_INFO, "ZomScroll", "jni y=%f", y);
     zomdroid_event_scroll(x, y);
 }
