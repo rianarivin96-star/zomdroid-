@@ -531,9 +531,11 @@ public class GameActivity extends AppCompatActivity
     public boolean dispatchGenericMotionEvent(MotionEvent event) {
         int a = event.getActionMasked();
         if (a != MotionEvent.ACTION_HOVER_MOVE) android.util.Log.i("ZomScroll", "disp a=" + a + " src=" + event.getSource() + " v=" + event.getAxisValue(MotionEvent.AXIS_VSCROLL));
+        if (a != MotionEvent.ACTION_HOVER_MOVE) android.widget.Toast.makeText(this, "disp a=" + a, android.widget.Toast.LENGTH_SHORT).show();
         if (a == MotionEvent.ACTION_SCROLL && event.isFromSource(InputDevice.SOURCE_MOUSE)) {
             float v = event.getAxisValue(MotionEvent.AXIS_VSCROLL);
             if (v != 0) {
+                android.widget.Toast.makeText(this, "SCROLL v=" + v, android.widget.Toast.LENGTH_SHORT).show();
                 InputNativeInterface.sendMouseScroll(0.0, v > 0 ? 1.0 : -1.0);
                 return true;
             }
