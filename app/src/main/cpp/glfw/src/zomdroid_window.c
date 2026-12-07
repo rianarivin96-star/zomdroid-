@@ -280,6 +280,11 @@ static void processZomdroidEvent(ZomdroidEvent* event) {
             _glfwInputKey(_glfw.zomdroid.window, e->key, 0, e->is_pressed ? GLFW_PRESS : GLFW_RELEASE, 0);
             break;
         }
+        case CHAR: {
+            CharEvent* e = &event->charEvent;
+            _glfwInputChar(_glfw.zomdroid.window, e->codepoint, 0, GLFW_TRUE);
+            break;
+        }
         case CURSOR_POS: {
             CursorPosEvent* e = &event->cursorPos;
             _glfwInputCursorPos(_glfw.zomdroid.window, e->x, e->y);
